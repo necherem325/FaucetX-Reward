@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-navy-950 font-sans text-ink-300;
+  }
+
+  ::selection {
+    @apply bg-accent-500/40 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-400 ring-offset-2 ring-offset-navy-950;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7.5xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-500 text-white shadow-[0_8px_30px_rgba(46,127,255,0.35)] hover:bg-accent-400 hover:shadow-[0_8px_40px_rgba(46,127,255,0.5)] hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply btn border border-white/15 bg-white/5 text-ink-100 hover:border-white/30 hover:bg-white/10;
+  }
+
+  .card {
+    @apply rounded-2xl border border-white/[0.08] bg-navy-850/80 shadow-[0_2px_20px_rgba(0,0,0,0.25)] transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-1.5 hover:border-accent-500/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45),0_0_0_1px_rgba(46,127,255,0.15)];
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-accent-400;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl font-semibold leading-[1.2] text-ink-100 sm:text-4xl;
+  }
+
+  .link-muted {
+    @apply text-ink-400 transition-colors duration-200 hover:text-ink-100;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-ink-100 to-accent-300 bg-clip-text text-transparent;
+  }
+}
+
+.legal-body {
+  @apply space-y-4 text-sm leading-relaxed text-ink-400;
+}
+
+.legal-body strong {
+  @apply font-semibold text-ink-100;
+}
+
+.legal-body ul {
+  @apply list-disc space-y-2.5 pl-5;
+}
+
+.legal-body li::marker {
+  @apply text-accent-400;
+}
